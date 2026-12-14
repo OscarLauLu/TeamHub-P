@@ -1,0 +1,82 @@
+/* Sistema de diseño TeamHub — tokens (sección 5.7). Claro / oscuro / sistema. */
+:root {
+  --c-primary: #1F4E79;
+  --c-primary-hover: #163A5C;
+  --c-primary-soft: #E3EDF7;
+  --c-accent: #2E75B6;
+  --c-success: #2E7D32;
+  --c-success-soft: #E6F4EA;
+  --c-warning: #F9A825;
+  --c-warning-ink: #7A5200;
+  --c-warning-soft: #FFF4DE;
+  --c-danger: #C62828;
+  --c-danger-soft: #FDECEC;
+  --c-surface: #FFFFFF;
+  --c-surface-2: #F9FAFC;
+  --c-surface-3: #EEF2F6;
+  --c-bg: #F5F7FA;
+  --c-sidebar: #1F2D3D;
+  --c-sidebar-ink: #C9D4E0;
+  --c-sidebar-active: #2E75B6;
+  --c-text: #2B3A4A;
+  --c-text-muted: #667788;
+  --c-text-faint: #94A3B3;
+  --c-border: #DCE3EB;
+  --c-border-strong: #C9D3DE;
+  --c-overlay: rgba(15, 23, 32, 0.42);
+
+  --prio-critical: #C62828; --prio-high: #E67E22; --prio-medium: #2E75B6; --prio-low: #90A4AE;
+  --st-pending: #8A99A8; --st-progress: #2E75B6; --st-blocked: #E0A100; --st-done: #2E7D32; --st-cancelled: #9AA5B1;
+
+  --font: "Segoe UI Variable", "Segoe UI", Inter, system-ui, -apple-system, Roboto, sans-serif;
+  --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 20px; --fs-2xl: 24px; --fs-3xl: 28px;
+  --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-pill: 999px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --sh-1: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.05);
+  --sh-2: 0 4px 12px rgba(16, 24, 40, 0.08);
+  --sh-3: 0 8px 24px rgba(16, 24, 40, 0.16);
+  --sh-lift: 0 14px 30px rgba(16, 24, 40, 0.18);
+  --ring: 0 0 0 3px rgba(46, 117, 182, 0.35);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 120ms; --t-med: 200ms; --t-slow: 320ms;
+  --sidebar-w: 240px; --sidebar-w-collapsed: 64px; --topbar-h: 56px;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --c-primary: #6CA0DC;
+  --c-primary-hover: #8AB6E6;
+  --c-primary-soft: #1B2B3D;
+  --c-accent: #5B9BD5;
+  --c-success: #66BB6A;
+  --c-success-soft: #18301B;
+  --c-warning: #FFD54F;
+  --c-warning-ink: #FFE08A;
+  --c-warning-soft: #3A3014;
+  --c-danger: #EF5350;
+  --c-danger-soft: #3A1B1B;
+  --c-surface: #1B1F24;
+  --c-surface-2: #20252B;
+  --c-surface-3: #272D34;
+  --c-bg: #121418;
+  --c-sidebar: #0F1720;
+  --c-sidebar-ink: #AEBBC9;
+  --c-sidebar-active: #2E5F8F;
+  --c-text: #E6E9ED;
+  --c-text-muted: #A0A8B0;
+  --c-text-faint: #77818C;
+  --c-border: #2F353C;
+  --c-border-strong: #3A4149;
+  --c-overlay: rgba(0, 0, 0, 0.6);
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sh-2: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --sh-3: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --sh-lift: 0 14px 30px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-med: 0ms; --t-slow: 0ms; }
+}
+[data-reduce-motion="true"] { --t-fast: 0ms; --t-med: 0ms; --t-slow: 0ms; }

@@ -1,0 +1,81 @@
+# TeamHub — despliegue local completo con microservicios, PostgreSQL, RabbitMQ y Mailpit (SMTP de pruebas).
+# Uso: cp .env.example .env && docker compose up -d --build   →   http://localhost:8088
+x-svc: &svc
+  build: { context: . }
+  restart: unless-stopped
+  env_file: .env
+  depends_on:
+    postgres: { condition: service_healthy }
+    rabbitmq: { condition: service_healthy }
+  environment: &env
+    NODE_ENV: production
+    AMQP_URL: amqp://teamhub:teamhub@rabbitmq:5672
+    AUTH_SERVICE_URL: http://auth:4001
+    USER_SERVICE_URL: http://user:4002
+    PRODUCTIVITY_SERVICE_URL: http://productivity:4003
+    FINANCE_SERVICE_URL: http://finance:4004
+    DOCUMENT_SERVICE_URL: http://document:4005
+    ANALYTICS_SERVICE_URL: http://analytics:4006
+    NOTIFICATION_SERVICE_URL: http://notification:4007
+    SCHEDULER_SERVICE_URL: http://scheduler:4008
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: teamhub, POSTGRES_PASSWORD: teamhub, POSTGRES_DB: teamhub }
+    volumes: [pgdata:/var/lib/postgresql/data, ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U teamhub"], interval: 5s, retries: 20 }
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    environment: { RABBITMQ_DEFAULT_USER: teamhub, RABBITMQ_DEFAULT_PASS: teamhub }
+    ports: ["15672:15672"]
+    healthcheck: { test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"], interval: 10s, retries: 20 }
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["8025:8025"]
+
+  auth:
+    <<: *svc
+    build: { context: ., args: { SERVICE: auth } }
+    environment: { <<: *env, SERVICE: auth, PORT: 4001, AUTH_DATABASE_URL: postgres://teamhub:teamhub@postgres:5432/auth_db }
+  user:
+    <<: *svc
+    build: { context: ., args: { SERVICE: user } }
+    environment: { <<: *env, SERVICE: user, PORT: 4002, ORG_DATABASE_URL: postgres://teamhub:teamhub@postgres:5432/org_db }
+  productivity:
+    <<: *svc
+    build: { context: ., args: { SERVICE: productivity } }
+    environment: { <<: *env, SERVICE: productivity, PORT: 4003, PROD_DATABASE_URL: postgres://teamhub:teamhub@postgres:5432/productivity_db }
+  finance:
+    <<: *svc
+    build: { context: ., args: { SERVICE: finance } }
+    environment: { <<: *env, SERVICE: finance, PORT: 4004, FIN_DATABASE_URL: postgres://teamhub:teamhub@postgres:5432/finance_db }
+  document:
+    <<: *svc
+    build: { context: ., args: { SERVICE: document } }
+    environment: { <<: *env, SERVICE: document, PORT: 4005, DOC_DATABASE_URL: postgres://teamhub:teamhub@postgres:5432/document_db, STORAGE_DIR: /data/files }
+    volumes: [files:/data/files]
+  analytics:
+    <<: *svc
+    build: { context: ., args: { SERVICE: analytics } }
+    environment: { <<: *env, SERVICE: analytics, PORT: 4006, ANA_DATABASE_URL: postgres://teamhub:teamhub@postgres:5432/analytics_db }
+  notification:
+    <<: *svc
+    build: { context: ., args: { SERVICE: notification } }
+    environment: { <<: *env, SERVICE: notification, PORT: 4007, NOTIF_DATABASE_URL: postgres://teamhub:teamhub@postgres:5432/notification_db, SMTP_URL: "smtp://mailpit:1025", DEV_MAILBOX: "true" }
+  scheduler:
+    <<: *svc
+    build: { context: ., args: { SERVICE: scheduler } }
+    environment: { <<: *env, SERVICE: scheduler, PORT: 4008 }
+  gateway:
+    <<: *svc
+    build: { context: ., args: { SERVICE: gateway } }
+    environment: { <<: *env, SERVICE: gateway, PORT: 8080 }
+    depends_on: [auth, user, productivity, finance, document, analytics, notification]
+  web:
+    build: { context: ./frontend }
+    restart: unless-stopped
+    ports: ["8088:80"]
+    depends_on: [gateway]
+
+volumes: { pgdata: {}, files: {} }

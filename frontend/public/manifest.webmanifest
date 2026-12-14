@@ -1,0 +1,2 @@
+{ "name": "TeamHub", "short_name": "TeamHub", "start_url": "/inicio", "display": "standalone", "background_color": "#F5F7FA", "theme_color": "#1F4E79",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }] }
