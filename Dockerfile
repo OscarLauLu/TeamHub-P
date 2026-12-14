@@ -1,8 +1,9 @@
 # Imagen única para los 9 componentes de backend; el servicio se elige con SERVICE (auth, user, productivity…)
 FROM node:24-alpine AS deps
 WORKDIR /app
-COPY package.json package-lock.json* ./
-RUN npm ci --omit=dev --no-audit --no-fund || npm install --omit=dev --no-audit --no-fund
+RUN npm install -g pnpm@12
+COPY package.json pnpm-lock.yaml* ./
+RUN if [ -f pnpm-lock.yaml ]; then pnpm install --prod --frozen-lockfile; else pnpm install --prod; fi
 
 FROM node:24-alpine
 ENV NODE_ENV=production LOG_FORMAT=json

@@ -1,6 +1,6 @@
 // Carga datos de demostración a través del API (mismos flujos que un usuario real): equipo, integrantes
 // invitados y activados, proyectos, actividades recurrentes y a demanda, pendientes, tiempo, gastos de 6 meses,
-// ingresos, presupuesto y una boleta. Uso: npm run seed   (con `npm run dev` en ejecución)
+// ingresos, presupuesto y una boleta. Uso: pnpm seed   (con `pnpm dev` en ejecución)
 const BASE = process.env.API_URL || 'http://localhost:8080';
 const ADMIN = { email: process.env.BOOTSTRAP_ADMIN_EMAIL || 'admin@teamhub.local', password: process.env.BOOTSTRAP_ADMIN_PASSWORD || 'TeamHub#Admin2026' };
 const DEMO_PASSWORD = 'Demo#TeamHub2026';

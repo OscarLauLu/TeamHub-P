@@ -1,7 +1,7 @@
 // Modo desarrollo "todo en uno": levanta los 9 componentes en un solo proceso Node con
 // PostgreSQL embebido (PGlite, un esquema por servicio) y bus de eventos en memoria.
 // Mismo código que en Docker/Kubernetes; solo cambian los adaptadores de BD y mensajería.
-// Uso: npm run dev   (API en http://localhost:8080, web en http://localhost:5173 con `npm run dev:web`)
+// Uso: pnpm dev   (API en http://localhost:8080, web en http://localhost:5173 con `pnpm dev:web`)
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -29,6 +29,6 @@ await (await import('../services/gateway/index.js')).start();
 await (await import('../services/scheduler/index.js')).start();
 console.log(`\n\x1b[32m✔ TeamHub listo en ${((Date.now() - t0) / 1000).toFixed(1)} s\x1b[0m`);
 console.log(`  API Gateway:   http://localhost:${process.env.PORT_GATEWAY || 8080}/api/v1/health`);
-console.log(`  Web (Vite):    npm run dev:web  →  http://localhost:5173`);
+console.log(`  Web (Vite):    pnpm dev:web  →  http://localhost:5173`);
 console.log(`  Admin inicial: ${process.env.BOOTSTRAP_ADMIN_EMAIL || 'admin@teamhub.local'} / ${process.env.BOOTSTRAP_ADMIN_PASSWORD ? '(definida en .env)' : 'TeamHub#Admin2026'}`);
 console.log(`  Buzón de correos de desarrollo: http://localhost:8080/api/v1/dev/mailbox\n`);

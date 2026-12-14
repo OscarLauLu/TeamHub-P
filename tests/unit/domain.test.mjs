@@ -1,4 +1,4 @@
-// Pruebas unitarias de reglas de dominio (sin infraestructura). Ejecutar: npm test
+// Pruebas unitarias de reglas de dominio (sin infraestructura). Ejecutar: pnpm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { applyTransition, eventFor, normalizeRule, expand, parseDuration, parseQuickTask, localToUtc } from '../../services/productivity/logic.js';

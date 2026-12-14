@@ -1,5 +1,5 @@
 // Prueba E2E del SSO OIDC contra un proveedor de identidad simulado (mismo código que Google / Microsoft / Okta).
-// Requiere `npm run dev` en ejecución. Uso: node tests/sso-oidc.mjs
+// Requiere `pnpm dev` en ejecución. Uso: node tests/sso-oidc.mjs
 import http from 'node:http';
 import { SignJWT, exportJWK, generateKeyPair } from 'jose';
 

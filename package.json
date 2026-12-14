@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "node dev/start-all.js",
-    "dev:web": "npm --prefix frontend run dev",
+    "dev:web": "pnpm --dir frontend dev",
     "start:service": "node services/$SERVICE/index.js",
     "test": "node --test tests/unit/*.test.mjs",
     "smoke": "node tests/smoke.mjs",

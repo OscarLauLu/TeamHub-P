@@ -14,16 +14,16 @@ Sistema web con inicio de sesión (credenciales, MFA y **SSO con Microsoft, Goog
 
 ## 1. Inicio rápido (sin Docker, ~2 minutos)
 
-Requisitos: **Node.js 24+**. No necesitas instalar PostgreSQL ni RabbitMQ: en modo desarrollo se usa PostgreSQL embebido (PGlite) y un bus de eventos en memoria. El código es el mismo que en producción.
+Requisitos: **Node.js 24+** y **pnpm**. No necesitas instalar PostgreSQL ni RabbitMQ: en modo desarrollo se usa PostgreSQL embebido (PGlite) y un bus de eventos en memoria. El código es el mismo que en producción.
 
 ```bash
-npm install                      # dependencias del backend
-npm --prefix frontend install    # dependencias del frontend
-npm run dev                      # 9 componentes: gateway :8080 + 7 microservicios + scheduler
+pnpm install                     # dependencias del backend
+pnpm --dir frontend install      # dependencias del frontend
+pnpm dev                         # 9 componentes: gateway :8080 + 7 microservicios + scheduler
 # en otra terminal:
-npm run dev:web                  # interfaz en http://localhost:5173
-# opcional, con npm run dev activo:
-npm run seed                     # datos de demostración (equipo, actividades, 6 meses de finanzas)
+pnpm dev:web                     # interfaz en http://localhost:5173
+# opcional, con pnpm dev activo:
+pnpm seed                        # datos de demostración (equipo, actividades, 6 meses de finanzas)
 ```
 
 | Usuario | Contraseña | Rol |
@@ -96,10 +96,10 @@ Los usuarios pueden vincular varias cuentas desde **Perfil › Seguridad**. El f
 ## 6. Pruebas
 
 ```bash
-npm test                 # unitarias: máquina de estados, RRULE, parsers, Argon2id, TOTP, firmas
-npm run smoke            # 38 pruebas E2E de API sobre todas las épicas (requiere npm run dev)
-npm run test:sso         # 7 pruebas E2E del SSO OIDC con un IdP simulado
-npm --prefix frontend run build   # verificación de tipos de TypeScript y compilación de producción
+pnpm test                # unitarias: máquina de estados, RRULE, parsers, Argon2id, TOTP, firmas
+pnpm smoke               # 38 pruebas E2E de API sobre todas las épicas (requiere pnpm dev)
+pnpm test:sso            # 7 pruebas E2E del SSO OIDC con un IdP simulado
+pnpm --dir frontend build        # verificación de tipos de TypeScript y compilación de producción
 ```
 Estas pruebas se verificaron en dos modos: con PostgreSQL embebido (PGlite) y con un **PostgreSQL 16 real**. El pipeline `.github/workflows/ci.yml` las ejecuta en cada *pull request*.
 
@@ -123,7 +123,7 @@ frontend/            React 18 + TypeScript + Vite · TanStack Query · Framer Mo
 dev/                 lanzador todo-en-uno y datos de demostración
 infra/               Bicep (Azure) e init de PostgreSQL · docker-compose.yml · Dockerfile(s)
 tests/               unitarias, E2E de API y E2E de SSO
-docs/                openapi.yaml (125 rutas, generado con `npm run openapi`), TRAZABILIDAD.md, capturas
+docs/                openapi.yaml (125 rutas, generado con `pnpm openapi`), TRAZABILIDAD.md, capturas
 ```
 
 ## 9. Decisiones de implementación respecto del documento

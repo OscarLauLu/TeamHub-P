@@ -1,5 +1,5 @@
-// Prueba de humo end-to-end contra el API Gateway (requiere `npm run dev` en ejecución).
-// Recorre los flujos principales de todas las épicas. Uso: npm run smoke
+// Prueba de humo end-to-end contra el API Gateway (requiere `pnpm dev` en ejecución).
+// Recorre los flujos principales de todas las épicas. Uso: pnpm smoke
 import crypto from 'node:crypto';
 
 const BASE = process.env.API_URL || 'http://localhost:8080';
